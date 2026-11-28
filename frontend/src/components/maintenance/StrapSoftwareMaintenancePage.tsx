@@ -63,10 +63,10 @@ const T = {
             'Suivi des décisions, rejets, corrections et retours d’expérience dans les routines Production / Maintenance.',
         ],
         mock: { cols: ['Avis', 'Équipement', 'Symptôme', 'Score', 'Décision'], rows: [
-            ['AV-1030', 'AA-330', 'Jeu mécanique observé', 86, 'À valider'],
-            ['AV-1002', 'PH-204', 'Vibration inhabituelle', 82, 'Validé'],
-            ['AV-1014', 'PH-204', 'Défaut capteur intermittent', 78, 'À valider'],
-            ['AV-1005', 'VR-509', 'Pression instable', 77, 'Corrigé'],
+            ['DEMO-1030', 'MR-330', 'Jeu mécanique observé', 86, 'À valider'],
+            ['DEMO-1002', 'PH-204', 'Vibration inhabituelle', 82, 'Validé'],
+            ['DEMO-1014', 'PH-204', 'Défaut capteur intermittent', 78, 'À valider'],
+            ['DEMO-1005', 'VR-509', 'Pression instable', 77, 'Corrigé'],
         ] as [string, string, string, number, string][] },
         loopTitle: 'Une boucle de validation terrain',
         loop: [
@@ -140,10 +140,10 @@ const T = {
             'Tracking of decisions, rejections, corrections and lessons learned in Production / Maintenance routines.',
         ],
         mock: { cols: ['Notif.', 'Asset', 'Symptom', 'Score', 'Decision'], rows: [
-            ['AV-1030', 'AA-330', 'Mechanical play observed', 86, 'To validate'],
-            ['AV-1002', 'PH-204', 'Unusual vibration', 82, 'Validated'],
-            ['AV-1014', 'PH-204', 'Intermittent sensor fault', 78, 'To validate'],
-            ['AV-1005', 'VR-509', 'Unstable pressure', 77, 'Corrected'],
+            ['DEMO-1030', 'MR-330', 'Mechanical play observed', 86, 'To validate'],
+            ['DEMO-1002', 'PH-204', 'Unusual vibration', 82, 'Validated'],
+            ['DEMO-1014', 'PH-204', 'Intermittent sensor fault', 78, 'To validate'],
+            ['DEMO-1005', 'VR-509', 'Unstable pressure', 77, 'Corrected'],
         ] as [string, string, string, number, string][] },
         loopTitle: 'A field validation loop',
         loop: [

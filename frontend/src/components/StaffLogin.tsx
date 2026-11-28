@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Zap, ArrowLeft, Loader2, Eye, EyeOff, Shield } from 'lucide-react';
 
 import API_URL from '../utils/apiUrl';
+import { loadStaffToolAccount } from '../utils/apiClient';
 
 const translations = {
     en: {
@@ -85,6 +86,8 @@ export default function StaffLogin() {
                 throw new Error(data.detail || `Login failed (${res.status})`);
             }
             localStorage.setItem('proextract_staff', JSON.stringify(data));
+            // Staff can use every StrAP tool through their own tool account.
+            await loadStaffToolAccount();
             navigate('/admin');
         } catch (err: any) {
             setError(err.message || 'Login failed.');

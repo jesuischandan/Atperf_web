@@ -5,7 +5,7 @@ from sqlalchemy.orm import Session
 import models
 import schemas
 from database import get_gcp_db
-from security import rate_limit, require_user
+from security import has_credit, rate_limit, require_user, spend_credit
 from dependencies import openai_client, logger
 from prompts.DecisionRadar import DECISION_RADAR_SYSTEM_PROMPT, DecisionRadarAIResponse, build_radar_prompt
 
@@ -47,7 +47,7 @@ async def analyze_decision_radar(payload: schemas.DecisionRadarCreate, gcp_db: S
             logger.warning(f"Decision Radar analyze failed: User {payload.user_id} not found in GCP DB.")
             raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid user. Please log in again.")
 
-        if user.credit_balance < 1:
+        if not has_credit(user, gcp_db):
             raise HTTPException(status_code=403, detail="Insufficient credits to generate a radar diagnostic.")
 
         diagnostic_text = "Analysis unavailable at this time."
@@ -79,8 +79,8 @@ async def analyze_decision_radar(payload: schemas.DecisionRadarCreate, gcp_db: S
         )
         gcp_db.add(submission)
         
-        user.credit_balance -= 1
-        user.total_reports_generated += 1
+        spend_credit(user, gcp_db)
+        user.total_reports_generated = (user.total_reports_generated or 0) + 1
         gcp_db.flush()
 
         for idx, topic in enumerate(payload.topics):

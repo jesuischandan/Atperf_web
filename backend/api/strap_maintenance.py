@@ -49,7 +49,7 @@ class Access:
 
 
 def maintenance_access(principal: Principal = Depends(get_principal), gcp_db: Session = Depends(get_gcp_db)) -> Access:
-    if principal.staff is not None:
+    if principal.staff is not None and principal.can_view_client_data:
         return Access(principal, True, None)
     if principal.user is None:
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Not authenticated. Please log in.")

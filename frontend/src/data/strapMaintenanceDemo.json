@@ -103,8 +103,8 @@
   },
   {
    "id": "E12",
-   "name": "Armoire automate",
-   "tag": "AA-330",
+   "name": "Manipulateur robotisé",
+   "tag": "MR-330",
    "subsystem": "Automatisme",
    "criticality": "Critique",
    "criticalityNote": 5
@@ -112,7 +112,7 @@
  ],
  "notices": [
   {
-   "id": "AV-1001",
+   "id": "DEMO-1001",
    "date": "2025-01-03",
    "equipmentId": "E01",
    "flux": "JAUNE",
@@ -132,7 +132,7 @@
    }
   },
   {
-   "id": "AV-1002",
+   "id": "DEMO-1002",
    "date": "2025-01-18",
    "equipmentId": "E02",
    "flux": "JAUNE",
@@ -152,7 +152,7 @@
    }
   },
   {
-   "id": "AV-1003",
+   "id": "DEMO-1003",
    "date": "2025-02-02",
    "equipmentId": "E03",
    "flux": "JAUNE",
@@ -172,7 +172,7 @@
    }
   },
   {
-   "id": "AV-1004",
+   "id": "DEMO-1004",
    "date": "2025-02-12",
    "equipmentId": "E04",
    "flux": "JAUNE",
@@ -192,7 +192,7 @@
    }
   },
   {
-   "id": "AV-1005",
+   "id": "DEMO-1005",
    "date": "2025-02-26",
    "equipmentId": "E05",
    "flux": "JAUNE",
@@ -212,7 +212,7 @@
    }
   },
   {
-   "id": "AV-1006",
+   "id": "DEMO-1006",
    "date": "2025-03-12",
    "equipmentId": "E06",
    "flux": "JAUNE",
@@ -232,7 +232,7 @@
    }
   },
   {
-   "id": "AV-1007",
+   "id": "DEMO-1007",
    "date": "2025-03-27",
    "equipmentId": "E07",
    "flux": "JAUNE",
@@ -252,7 +252,7 @@
    }
   },
   {
-   "id": "AV-1008",
+   "id": "DEMO-1008",
    "date": "2025-04-10",
    "equipmentId": "E08",
    "flux": "JAUNE",
@@ -272,7 +272,7 @@
    }
   },
   {
-   "id": "AV-1009",
+   "id": "DEMO-1009",
    "date": "2025-04-27",
    "equipmentId": "E09",
    "flux": "JAUNE",
@@ -292,7 +292,7 @@
    }
   },
   {
-   "id": "AV-1010",
+   "id": "DEMO-1010",
    "date": "2025-05-07",
    "equipmentId": "E10",
    "flux": "JAUNE",
@@ -312,7 +312,7 @@
    }
   },
   {
-   "id": "AV-1011",
+   "id": "DEMO-1011",
    "date": "2025-05-23",
    "equipmentId": "E11",
    "flux": "JAUNE",
@@ -332,7 +332,7 @@
    }
   },
   {
-   "id": "AV-1012",
+   "id": "DEMO-1012",
    "date": "2025-06-08",
    "equipmentId": "E12",
    "flux": "JAUNE",
@@ -352,7 +352,7 @@
    }
   },
   {
-   "id": "AV-1013",
+   "id": "DEMO-1013",
    "date": "2025-06-20",
    "equipmentId": "E01",
    "flux": "JAUNE",
@@ -372,7 +372,7 @@
    }
   },
   {
-   "id": "AV-1014",
+   "id": "DEMO-1014",
    "date": "2025-07-05",
    "equipmentId": "E02",
    "flux": "JAUNE",
@@ -392,7 +392,7 @@
    }
   },
   {
-   "id": "AV-1015",
+   "id": "DEMO-1015",
    "date": "2025-07-17",
    "equipmentId": "E03",
    "flux": "JAUNE",
@@ -412,7 +412,7 @@
    }
   },
   {
-   "id": "AV-1016",
+   "id": "DEMO-1016",
    "date": "2025-08-03",
    "equipmentId": "E04",
    "flux": "JAUNE",
@@ -432,7 +432,7 @@
    }
   },
   {
-   "id": "AV-1017",
+   "id": "DEMO-1017",
    "date": "2025-08-15",
    "equipmentId": "E05",
    "flux": "JAUNE",
@@ -452,7 +452,7 @@
    }
   },
   {
-   "id": "AV-1018",
+   "id": "DEMO-1018",
    "date": "2025-08-31",
    "equipmentId": "E06",
    "flux": "JAUNE",
@@ -472,7 +472,7 @@
    }
   },
   {
-   "id": "AV-1019",
+   "id": "DEMO-1019",
    "date": "2025-09-13",
    "equipmentId": "E07",
    "flux": "JAUNE",
@@ -492,7 +492,7 @@
    }
   },
   {
-   "id": "AV-1020",
+   "id": "DEMO-1020",
    "date": "2025-09-28",
    "equipmentId": "E08",
    "flux": "JAUNE",
@@ -512,7 +512,7 @@
    }
   },
   {
-   "id": "AV-1021",
+   "id": "DEMO-1021",
    "date": "2025-10-09",
    "equipmentId": "E09",
    "flux": "JAUNE",
@@ -532,7 +532,7 @@
    }
   },
   {
-   "id": "AV-1022",
+   "id": "DEMO-1022",
    "date": "2025-10-24",
    "equipmentId": "E10",
    "flux": "JAUNE",
@@ -552,7 +552,7 @@
    }
   },
   {
-   "id": "AV-1023",
+   "id": "DEMO-1023",
    "date": "2025-11-07",
    "equipmentId": "E11",
    "flux": "JAUNE",
@@ -572,7 +572,7 @@
    }
   },
   {
-   "id": "AV-1024",
+   "id": "DEMO-1024",
    "date": "2025-11-23",
    "equipmentId": "E12",
    "flux": "JAUNE",
@@ -592,7 +592,7 @@
    }
   },
   {
-   "id": "AV-1025",
+   "id": "DEMO-1025",
    "date": "2025-05-01",
    "equipmentId": "E01",
    "flux": "JAUNE",
@@ -612,7 +612,7 @@
    }
   },
   {
-   "id": "AV-1026",
+   "id": "DEMO-1026",
    "date": "2025-05-08",
    "equipmentId": "E08",
    "flux": "JAUNE",
@@ -632,7 +632,7 @@
    }
   },
   {
-   "id": "AV-1027",
+   "id": "DEMO-1027",
    "date": "2025-05-12",
    "equipmentId": "E03",
    "flux": "JAUNE",
@@ -652,7 +652,7 @@
    }
   },
   {
-   "id": "AV-1028",
+   "id": "DEMO-1028",
    "date": "2025-05-16",
    "equipmentId": "E10",
    "flux": "JAUNE",
@@ -672,7 +672,7 @@
    }
   },
   {
-   "id": "AV-1029",
+   "id": "DEMO-1029",
    "date": "2025-05-23",
    "equipmentId": "E05",
    "flux": "JAUNE",
@@ -692,7 +692,7 @@
    }
   },
   {
-   "id": "AV-1030",
+   "id": "DEMO-1030",
    "date": "2025-05-28",
    "equipmentId": "E12",
    "flux": "JAUNE",
@@ -712,7 +712,7 @@
    }
   },
   {
-   "id": "AV-1031",
+   "id": "DEMO-1031",
    "date": "2025-05-31",
    "equipmentId": "E07",
    "flux": "JAUNE",
@@ -732,7 +732,7 @@
    }
   },
   {
-   "id": "AV-1032",
+   "id": "DEMO-1032",
    "date": "2025-06-05",
    "equipmentId": "E02",
    "flux": "JAUNE",
@@ -752,7 +752,7 @@
    }
   },
   {
-   "id": "AV-1033",
+   "id": "DEMO-1033",
    "date": "2025-06-11",
    "equipmentId": "E09",
    "flux": "JAUNE",
@@ -772,7 +772,7 @@
    }
   },
   {
-   "id": "AV-1034",
+   "id": "DEMO-1034",
    "date": "2025-06-16",
    "equipmentId": "E04",
    "flux": "JAUNE",
@@ -792,7 +792,7 @@
    }
   },
   {
-   "id": "AV-1035",
+   "id": "DEMO-1035",
    "date": "2025-06-23",
    "equipmentId": "E11",
    "flux": "JAUNE",
@@ -812,7 +812,7 @@
    }
   },
   {
-   "id": "AV-1036",
+   "id": "DEMO-1036",
    "date": "2025-06-25",
    "equipmentId": "E06",
    "flux": "JAUNE",
@@ -832,7 +832,7 @@
    }
   },
   {
-   "id": "AV-1037",
+   "id": "DEMO-1037",
    "date": "2025-07-02",
    "equipmentId": "E01",
    "flux": "JAUNE",
@@ -852,7 +852,7 @@
    }
   },
   {
-   "id": "AV-1038",
+   "id": "DEMO-1038",
    "date": "2025-07-06",
    "equipmentId": "E08",
    "flux": "JAUNE",
@@ -872,7 +872,7 @@
    }
   },
   {
-   "id": "AV-1039",
+   "id": "DEMO-1039",
    "date": "2025-07-10",
    "equipmentId": "E03",
    "flux": "JAUNE",
@@ -892,7 +892,7 @@
    }
   },
   {
-   "id": "AV-1040",
+   "id": "DEMO-1040",
    "date": "2025-07-15",
    "equipmentId": "E10",
    "flux": "JAUNE",
@@ -912,7 +912,7 @@
    }
   },
   {
-   "id": "AV-1041",
+   "id": "DEMO-1041",
    "date": "2025-07-21",
    "equipmentId": "E05",
    "flux": "JAUNE",
@@ -932,7 +932,7 @@
    }
   },
   {
-   "id": "AV-1042",
+   "id": "DEMO-1042",
    "date": "2025-07-26",
    "equipmentId": "E12",
    "flux": "JAUNE",
@@ -952,7 +952,7 @@
    }
   },
   {
-   "id": "AV-1043",
+   "id": "DEMO-1043",
    "date": "2025-08-03",
    "equipmentId": "E07",
    "flux": "JAUNE",
@@ -972,7 +972,7 @@
    }
   },
   {
-   "id": "AV-1044",
+   "id": "DEMO-1044",
    "date": "2025-08-08",
    "equipmentId": "E02",
    "flux": "JAUNE",
@@ -992,7 +992,7 @@
    }
   },
   {
-   "id": "AV-1045",
+   "id": "DEMO-1045",
    "date": "2025-08-09",
    "equipmentId": "E09",
    "flux": "JAUNE",
@@ -1012,7 +1012,7 @@
    }
   },
   {
-   "id": "AV-1046",
+   "id": "DEMO-1046",
    "date": "2025-08-16",
    "equipmentId": "E04",
    "flux": "JAUNE",
@@ -1032,7 +1032,7 @@
    }
   },
   {
-   "id": "AV-1047",
+   "id": "DEMO-1047",
    "date": "2025-08-23",
    "equipmentId": "E11",
    "flux": "JAUNE",
@@ -1052,7 +1052,7 @@
    }
   },
   {
-   "id": "AV-1048",
+   "id": "DEMO-1048",
    "date": "2025-08-24",
    "equipmentId": "E06",
    "flux": "JAUNE",
@@ -1072,7 +1072,7 @@
    }
   },
   {
-   "id": "AV-1049",
+   "id": "DEMO-1049",
    "date": "2025-08-29",
    "equipmentId": "E01",
    "flux": "JAUNE",
@@ -1092,7 +1092,7 @@
    }
   },
   {
-   "id": "AV-1050",
+   "id": "DEMO-1050",
    "date": "2025-09-03",
    "equipmentId": "E08",
    "flux": "JAUNE",
@@ -1112,7 +1112,7 @@
    }
   },
   {
-   "id": "AV-1051",
+   "id": "DEMO-1051",
    "date": "2025-09-11",
    "equipmentId": "E03",
    "flux": "JAUNE",
@@ -1132,7 +1132,7 @@
    }
   },
   {
-   "id": "AV-1052",
+   "id": "DEMO-1052",
    "date": "2025-09-15",
    "equipmentId": "E10",
    "flux": "JAUNE",
@@ -1152,7 +1152,7 @@
    }
   },
   {
-   "id": "AV-1053",
+   "id": "DEMO-1053",
    "date": "2025-09-21",
    "equipmentId": "E05",
    "flux": "JAUNE",
@@ -1172,7 +1172,7 @@
    }
   },
   {
-   "id": "AV-1054",
+   "id": "DEMO-1054",
    "date": "2025-09-26",
    "equipmentId": "E12",
    "flux": "JAUNE",
@@ -1192,7 +1192,7 @@
    }
   },
   {
-   "id": "AV-1055",
+   "id": "DEMO-1055",
    "date": "2025-10-02",
    "equipmentId": "E07",
    "flux": "JAUNE",
@@ -1212,7 +1212,7 @@
    }
   },
   {
-   "id": "AV-1056",
+   "id": "DEMO-1056",
    "date": "2025-10-03",
    "equipmentId": "E02",
    "flux": "JAUNE",
@@ -1232,7 +1232,7 @@
    }
   },
   {
-   "id": "AV-1057",
+   "id": "DEMO-1057",
    "date": "2025-10-10",
    "equipmentId": "E09",
    "flux": "JAUNE",
@@ -1252,7 +1252,7 @@
    }
   },
   {
-   "id": "AV-1058",
+   "id": "DEMO-1058",
    "date": "2025-10-16",
    "equipmentId": "E04",
    "flux": "JAUNE",
@@ -1272,7 +1272,7 @@
    }
   },
   {
-   "id": "AV-1059",
+   "id": "DEMO-1059",
    "date": "2025-10-18",
    "equipmentId": "E11",
    "flux": "JAUNE",
@@ -1292,7 +1292,7 @@
    }
   },
   {
-   "id": "AV-1060",
+   "id": "DEMO-1060",
    "date": "2025-10-27",
    "equipmentId": "E06",
    "flux": "JAUNE",
@@ -1312,7 +1312,7 @@
    }
   },
   {
-   "id": "AV-1061",
+   "id": "DEMO-1061",
    "date": "2025-10-30",
    "equipmentId": "E01",
    "flux": "JAUNE",
@@ -1332,7 +1332,7 @@
    }
   },
   {
-   "id": "AV-1062",
+   "id": "DEMO-1062",
    "date": "2025-11-03",
    "equipmentId": "E08",
    "flux": "JAUNE",
@@ -1352,7 +1352,7 @@
    }
   },
   {
-   "id": "AV-1063",
+   "id": "DEMO-1063",
    "date": "2025-11-07",
    "equipmentId": "E03",
    "flux": "JAUNE",
@@ -1372,7 +1372,7 @@
    }
   },
   {
-   "id": "AV-1064",
+   "id": "DEMO-1064",
    "date": "2025-11-14",
    "equipmentId": "E10",
    "flux": "JAUNE",
@@ -1392,7 +1392,7 @@
    }
   },
   {
-   "id": "AV-1065",
+   "id": "DEMO-1065",
    "date": "2025-11-17",
    "equipmentId": "E05",
    "flux": "JAUNE",
@@ -1412,7 +1412,7 @@
    }
   },
   {
-   "id": "AV-1066",
+   "id": "DEMO-1066",
    "date": "2025-11-25",
    "equipmentId": "E12",
    "flux": "JAUNE",
@@ -1432,7 +1432,7 @@
    }
   },
   {
-   "id": "AV-1067",
+   "id": "DEMO-1067",
    "date": "2025-12-01",
    "equipmentId": "E07",
    "flux": "JAUNE",
@@ -1452,7 +1452,7 @@
    }
   },
   {
-   "id": "AV-1068",
+   "id": "DEMO-1068",
    "date": "2025-12-04",
    "equipmentId": "E02",
    "flux": "JAUNE",
@@ -1472,7 +1472,7 @@
    }
   },
   {
-   "id": "AV-1069",
+   "id": "DEMO-1069",
    "date": "2025-12-08",
    "equipmentId": "E09",
    "flux": "JAUNE",
@@ -1492,7 +1492,7 @@
    }
   },
   {
-   "id": "AV-1070",
+   "id": "DEMO-1070",
    "date": "2025-12-15",
    "equipmentId": "E04",
    "flux": "JAUNE",
@@ -1512,7 +1512,7 @@
    }
   },
   {
-   "id": "AV-1071",
+   "id": "DEMO-1071",
    "date": "2025-12-17",
    "equipmentId": "E11",
    "flux": "JAUNE",
@@ -1532,7 +1532,7 @@
    }
   },
   {
-   "id": "AV-1072",
+   "id": "DEMO-1072",
    "date": "2025-12-22",
    "equipmentId": "E06",
    "flux": "JAUNE",
@@ -1552,7 +1552,7 @@
    }
   },
   {
-   "id": "AV-1073",
+   "id": "DEMO-1073",
    "date": "2025-12-31",
    "equipmentId": "E01",
    "flux": "JAUNE",
@@ -1572,7 +1572,7 @@
    }
   },
   {
-   "id": "AV-1074",
+   "id": "DEMO-1074",
    "date": "2026-01-03",
    "equipmentId": "E08",
    "flux": "JAUNE",
@@ -1592,7 +1592,7 @@
    }
   },
   {
-   "id": "AV-1075",
+   "id": "DEMO-1075",
    "date": "2026-01-07",
    "equipmentId": "E03",
    "flux": "JAUNE",
@@ -1612,7 +1612,7 @@
    }
   },
   {
-   "id": "AV-1076",
+   "id": "DEMO-1076",
    "date": "2026-01-14",
    "equipmentId": "E10",
    "flux": "JAUNE",
@@ -1632,7 +1632,7 @@
    }
   },
   {
-   "id": "AV-1077",
+   "id": "DEMO-1077",
    "date": "2026-01-20",
    "equipmentId": "E05",
    "flux": "JAUNE",
@@ -1652,7 +1652,7 @@
    }
   },
   {
-   "id": "AV-1078",
+   "id": "DEMO-1078",
    "date": "2026-01-21",
    "equipmentId": "E12",
    "flux": "JAUNE",
@@ -1672,7 +1672,7 @@
    }
   },
   {
-   "id": "AV-1079",
+   "id": "DEMO-1079",
    "date": "2026-01-30",
    "equipmentId": "E07",
    "flux": "JAUNE",
@@ -1692,7 +1692,7 @@
    }
   },
   {
-   "id": "AV-1080",
+   "id": "DEMO-1080",
    "date": "2026-02-04",
    "equipmentId": "E02",
    "flux": "JAUNE",
@@ -1712,7 +1712,7 @@
    }
   },
   {
-   "id": "AV-1081",
+   "id": "DEMO-1081",
    "date": "2026-02-06",
    "equipmentId": "E09",
    "flux": "JAUNE",
@@ -1732,7 +1732,7 @@
    }
   },
   {
-   "id": "AV-1082",
+   "id": "DEMO-1082",
    "date": "2026-02-10",
    "equipmentId": "E04",
    "flux": "JAUNE",
@@ -1752,7 +1752,7 @@
    }
   },
   {
-   "id": "AV-1083",
+   "id": "DEMO-1083",
    "date": "2026-02-19",
    "equipmentId": "E11",
    "flux": "JAUNE",
@@ -1772,7 +1772,7 @@
    }
   },
   {
-   "id": "AV-1084",
+   "id": "DEMO-1084",
    "date": "2026-02-20",
    "equipmentId": "E06",
    "flux": "JAUNE",
@@ -1792,7 +1792,7 @@
    }
   },
   {
-   "id": "AV-1085",
+   "id": "DEMO-1085",
    "date": "2025-01-03",
    "equipmentId": "E01",
    "flux": "VERT",
@@ -1804,7 +1804,7 @@
    "issuer": "Maintenance"
   },
   {
-   "id": "AV-1086",
+   "id": "DEMO-1086",
    "date": "2025-01-13",
    "equipmentId": "E06",
    "flux": "VERT",
@@ -1816,7 +1816,7 @@
    "issuer": "Maintenance"
   },
   {
-   "id": "AV-1087",
+   "id": "DEMO-1087",
    "date": "2025-01-23",
    "equipmentId": "E11",
    "flux": "VERT",
@@ -1828,7 +1828,7 @@
    "issuer": "Maintenance"
   },
   {
-   "id": "AV-1088",
+   "id": "DEMO-1088",
    "date": "2025-02-02",
    "equipmentId": "E04",
    "flux": "VERT",
@@ -1840,7 +1840,7 @@
    "issuer": "Maintenance"
   },
   {
-   "id": "AV-1089",
+   "id": "DEMO-1089",
    "date": "2025-02-12",
    "equipmentId": "E09",
    "flux": "VERT",
@@ -1852,7 +1852,7 @@
    "issuer": "Maintenance"
   },
   {
-   "id": "AV-1090",
+   "id": "DEMO-1090",
    "date": "2025-02-22",
    "equipmentId": "E02",
    "flux": "VERT",
@@ -1864,7 +1864,7 @@
    "issuer": "Maintenance"
   },
   {
-   "id": "AV-1091",
+   "id": "DEMO-1091",
    "date": "2025-03-04",
    "equipmentId": "E07",
    "flux": "VERT",
@@ -1876,7 +1876,7 @@
    "issuer": "Maintenance"
   },
   {
-   "id": "AV-1092",
+   "id": "DEMO-1092",
    "date": "2025-03-14",
    "equipmentId": "E12",
    "flux": "VERT",
@@ -1888,7 +1888,7 @@
    "issuer": "Maintenance"
   },
   {
-   "id": "AV-1093",
+   "id": "DEMO-1093",
    "date": "2025-03-24",
    "equipmentId": "E05",
    "flux": "VERT",
@@ -1900,7 +1900,7 @@
    "issuer": "Maintenance"
   },
   {
-   "id": "AV-1094",
+   "id": "DEMO-1094",
    "date": "2025-04-03",
    "equipmentId": "E10",
    "flux": "VERT",
@@ -1912,7 +1912,7 @@
    "issuer": "Maintenance"
   },
   {
-   "id": "AV-1095",
+   "id": "DEMO-1095",
    "date": "2025-04-13",
    "equipmentId": "E03",
    "flux": "VERT",
@@ -1924,7 +1924,7 @@
    "issuer": "Maintenance"
   },
   {
-   "id": "AV-1096",
+   "id": "DEMO-1096",
    "date": "2025-04-23",
    "equipmentId": "E08",
    "flux": "VERT",
@@ -1936,7 +1936,7 @@
    "issuer": "Maintenance"
   },
   {
-   "id": "AV-1097",
+   "id": "DEMO-1097",
    "date": "2025-05-03",
    "equipmentId": "E01",
    "flux": "VERT",
@@ -1948,7 +1948,7 @@
    "issuer": "Maintenance"
   },
   {
-   "id": "AV-1098",
+   "id": "DEMO-1098",
    "date": "2025-05-13",
    "equipmentId": "E06",
    "flux": "VERT",
@@ -1960,7 +1960,7 @@
    "issuer": "Maintenance"
   },
   {
-   "id": "AV-1099",
+   "id": "DEMO-1099",
    "date": "2025-05-23",
    "equipmentId": "E11",
    "flux": "VERT",
@@ -1972,7 +1972,7 @@
    "issuer": "Maintenance"
   },
   {
-   "id": "AV-1100",
+   "id": "DEMO-1100",
    "date": "2025-06-02",
    "equipmentId": "E04",
    "flux": "VERT",
@@ -1984,7 +1984,7 @@
    "issuer": "Maintenance"
   },
   {
-   "id": "AV-1101",
+   "id": "DEMO-1101",
    "date": "2025-06-12",
    "equipmentId": "E09",
    "flux": "VERT",
@@ -1996,7 +1996,7 @@
    "issuer": "Maintenance"
   },
   {
-   "id": "AV-1102",
+   "id": "DEMO-1102",
    "date": "2025-06-22",
    "equipmentId": "E02",
    "flux": "VERT",
@@ -2019,7 +2019,7 @@
    "cause": "Joint usé / lubrification insuffisante",
    "downtimeHours": 18,
    "status": "Clôturé",
-   "linkedNotice": "AV-1001",
+   "linkedNotice": "DEMO-1001",
    "testNote": "Panne synthétique"
   },
   {
@@ -2071,7 +2071,7 @@
    "cause": "Fuite interne",
    "downtimeHours": 18,
    "status": "Clôturé",
-   "linkedNotice": "AV-1005",
+   "linkedNotice": "DEMO-1005",
    "testNote": "Panne synthétique"
   },
   {
@@ -2123,7 +2123,7 @@
    "cause": "Joint usé / lubrification insuffisante",
    "downtimeHours": 4,
    "status": "Clôturé",
-   "linkedNotice": "AV-1009",
+   "linkedNotice": "DEMO-1009",
    "testNote": "Panne synthétique"
   },
   {
@@ -2175,7 +2175,7 @@
    "cause": "Fuite interne",
    "downtimeHours": 2,
    "status": "Clôturé",
-   "linkedNotice": "AV-1013",
+   "linkedNotice": "DEMO-1013",
    "testNote": "Panne synthétique"
   },
   {
@@ -2227,7 +2227,7 @@
    "cause": "Joint usé / lubrification insuffisante",
    "downtimeHours": 6,
    "status": "Clôturé",
-   "linkedNotice": "AV-1017",
+   "linkedNotice": "DEMO-1017",
    "testNote": "Panne synthétique"
   },
   {
@@ -2279,7 +2279,7 @@
    "cause": "Fuite interne",
    "downtimeHours": 2,
    "status": "Clôturé",
-   "linkedNotice": "AV-1021",
+   "linkedNotice": "DEMO-1021",
    "testNote": "Panne synthétique"
   },
   {
@@ -2637,7 +2637,7 @@
  "links": [
   {
    "id": "L-001",
-   "noticeId": "AV-1001",
+   "noticeId": "DEMO-1001",
    "workOrderId": "OT-5001",
    "delayDays": 8,
    "match": "Même équipement",
@@ -2646,7 +2646,7 @@
   },
   {
    "id": "L-002",
-   "noticeId": "AV-1002",
+   "noticeId": "DEMO-1002",
    "workOrderId": "OT-5002",
    "delayDays": 55,
    "match": "Même équipement",
@@ -2655,7 +2655,7 @@
   },
   {
    "id": "L-003",
-   "noticeId": "AV-1003",
+   "noticeId": "DEMO-1003",
    "workOrderId": "OT-5003",
    "delayDays": 35,
    "match": "Même équipement",
@@ -2664,7 +2664,7 @@
   },
   {
    "id": "L-004",
-   "noticeId": "AV-1004",
+   "noticeId": "DEMO-1004",
    "workOrderId": "OT-5004",
    "delayDays": 35,
    "match": "Même équipement",
@@ -2673,7 +2673,7 @@
   },
   {
    "id": "L-005",
-   "noticeId": "AV-1005",
+   "noticeId": "DEMO-1005",
    "workOrderId": "OT-5005",
    "delayDays": 21,
    "match": "Même équipement",
@@ -2682,7 +2682,7 @@
   },
   {
    "id": "L-006",
-   "noticeId": "AV-1006",
+   "noticeId": "DEMO-1006",
    "workOrderId": "OT-5006",
    "delayDays": 21,
    "match": "Même équipement",
@@ -2691,7 +2691,7 @@
   },
   {
    "id": "L-007",
-   "noticeId": "AV-1007",
+   "noticeId": "DEMO-1007",
    "workOrderId": "OT-5007",
    "delayDays": 55,
    "match": "Même équipement",
@@ -2700,7 +2700,7 @@
   },
   {
    "id": "L-008",
-   "noticeId": "AV-1008",
+   "noticeId": "DEMO-1008",
    "workOrderId": "OT-5008",
    "delayDays": 8,
    "match": "Même équipement",
@@ -2709,7 +2709,7 @@
   },
   {
    "id": "L-009",
-   "noticeId": "AV-1009",
+   "noticeId": "DEMO-1009",
    "workOrderId": "OT-5009",
    "delayDays": 21,
    "match": "Même équipement",
@@ -2718,7 +2718,7 @@
   },
   {
    "id": "L-010",
-   "noticeId": "AV-1010",
+   "noticeId": "DEMO-1010",
    "workOrderId": "OT-5010",
    "delayDays": 14,
    "match": "Même équipement",
@@ -2727,7 +2727,7 @@
   },
   {
    "id": "L-011",
-   "noticeId": "AV-1011",
+   "noticeId": "DEMO-1011",
    "workOrderId": "OT-5011",
    "delayDays": 55,
    "match": "Même équipement",
@@ -2736,7 +2736,7 @@
   },
   {
    "id": "L-012",
-   "noticeId": "AV-1012",
+   "noticeId": "DEMO-1012",
    "workOrderId": "OT-5012",
    "delayDays": 21,
    "match": "Même équipement",
@@ -2745,7 +2745,7 @@
   },
   {
    "id": "L-013",
-   "noticeId": "AV-1013",
+   "noticeId": "DEMO-1013",
    "workOrderId": "OT-5013",
    "delayDays": 14,
    "match": "Même équipement",
@@ -2754,7 +2754,7 @@
   },
   {
    "id": "L-014",
-   "noticeId": "AV-1014",
+   "noticeId": "DEMO-1014",
    "workOrderId": "OT-5014",
    "delayDays": 55,
    "match": "Même équipement",
@@ -2763,7 +2763,7 @@
   },
   {
    "id": "L-015",
-   "noticeId": "AV-1015",
+   "noticeId": "DEMO-1015",
    "workOrderId": "OT-5015",
    "delayDays": 55,
    "match": "Même équipement",
@@ -2772,7 +2772,7 @@
   },
   {
    "id": "L-016",
-   "noticeId": "AV-1016",
+   "noticeId": "DEMO-1016",
    "workOrderId": "OT-5016",
    "delayDays": 55,
    "match": "Même équipement",
@@ -2781,7 +2781,7 @@
   },
   {
    "id": "L-017",
-   "noticeId": "AV-1017",
+   "noticeId": "DEMO-1017",
    "workOrderId": "OT-5017",
    "delayDays": 55,
    "match": "Même équipement",
@@ -2790,7 +2790,7 @@
   },
   {
    "id": "L-018",
-   "noticeId": "AV-1018",
+   "noticeId": "DEMO-1018",
    "workOrderId": "OT-5018",
    "delayDays": 14,
    "match": "Même équipement",
@@ -2799,7 +2799,7 @@
   },
   {
    "id": "L-019",
-   "noticeId": "AV-1019",
+   "noticeId": "DEMO-1019",
    "workOrderId": "OT-5019",
    "delayDays": 35,
    "match": "Même équipement",
@@ -2808,7 +2808,7 @@
   },
   {
    "id": "L-020",
-   "noticeId": "AV-1020",
+   "noticeId": "DEMO-1020",
    "workOrderId": "OT-5020",
    "delayDays": 14,
    "match": "Même équipement",
@@ -2817,7 +2817,7 @@
   },
   {
    "id": "L-021",
-   "noticeId": "AV-1021",
+   "noticeId": "DEMO-1021",
    "workOrderId": "OT-5021",
    "delayDays": 55,
    "match": "Même équipement",
@@ -2826,7 +2826,7 @@
   },
   {
    "id": "L-022",
-   "noticeId": "AV-1022",
+   "noticeId": "DEMO-1022",
    "workOrderId": "OT-5022",
    "delayDays": 55,
    "match": "Même équipement",
@@ -2835,7 +2835,7 @@
   },
   {
    "id": "L-023",
-   "noticeId": "AV-1023",
+   "noticeId": "DEMO-1023",
    "workOrderId": "OT-5023",
    "delayDays": 8,
    "match": "Même équipement",
@@ -2844,7 +2844,7 @@
   },
   {
    "id": "L-024",
-   "noticeId": "AV-1024",
+   "noticeId": "DEMO-1024",
    "workOrderId": "OT-5024",
    "delayDays": 75,
    "match": "Même équipement",
@@ -2853,7 +2853,7 @@
   },
   {
    "id": "L-025",
-   "noticeId": "AV-1025",
+   "noticeId": "DEMO-1025",
    "workOrderId": "OT-5001",
    "delayDays": 40,
    "match": "Sous-ensemble différent / contrôle",
@@ -2862,7 +2862,7 @@
   },
   {
    "id": "L-026",
-   "noticeId": "AV-1026",
+   "noticeId": "DEMO-1026",
    "workOrderId": "OT-5002",
    "delayDays": 11,
    "match": "Sous-ensemble différent / contrôle",
@@ -2871,7 +2871,7 @@
   },
   {
    "id": "L-027",
-   "noticeId": "AV-1027",
+   "noticeId": "DEMO-1027",
    "workOrderId": "OT-5003",
    "delayDays": 44,
    "match": "Sous-ensemble différent / contrôle",
@@ -2880,7 +2880,7 @@
   },
   {
    "id": "L-028",
-   "noticeId": "AV-1028",
+   "noticeId": "DEMO-1028",
    "workOrderId": "OT-5004",
    "delayDays": 16,
    "match": "Sous-ensemble différent / contrôle",
@@ -2889,7 +2889,7 @@
   },
   {
    "id": "L-029",
-   "noticeId": "AV-1029",
+   "noticeId": "DEMO-1029",
    "workOrderId": "OT-5005",
    "delayDays": 47,
    "match": "Sous-ensemble différent / contrôle",
@@ -2898,7 +2898,7 @@
   },
   {
    "id": "L-030",
-   "noticeId": "AV-1030",
+   "noticeId": "DEMO-1030",
    "workOrderId": "OT-5006",
    "delayDays": 36,
    "match": "Sous-ensemble différent / contrôle",
@@ -2907,7 +2907,7 @@
   },
   {
    "id": "L-031",
-   "noticeId": "AV-1031",
+   "noticeId": "DEMO-1031",
    "workOrderId": "OT-5007",
    "delayDays": 35,
    "match": "Sous-ensemble différent / contrôle",
@@ -2916,7 +2916,7 @@
   },
   {
    "id": "L-032",
-   "noticeId": "AV-1032",
+   "noticeId": "DEMO-1032",
    "workOrderId": "OT-5008",
    "delayDays": 33,
    "match": "Sous-ensemble différent / contrôle",

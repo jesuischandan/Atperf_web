@@ -16,6 +16,7 @@ interface User {
     company_name?: string;
     plan_type?: string;
     credit_balance?: number;
+    staff_id?: string | null;
     total_reports_generated?: number;
     is_email_verified?: number;
     created_at?: string;
@@ -51,6 +52,10 @@ export default function ProfileModal({ user, onClose, onUpdate }: ProfileModalPr
     const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
     const [deleteLoading, setDeleteLoading] = useState(false);
 
+    // Email change: the new address is confirmed with a code sent to it
+    const [emailStep, setEmailStep] = useState<'idle' | 'code'>('idle');
+    const [emailCode, setEmailCode] = useState('');
+
     // Password Change State
     const [pwdFlowState, setPwdFlowState] = useState<'idle' | 'sending_otp' | 'entering_otp' | 'success'>('idle');
     const [otp, setOtp] = useState('');
@@ -83,25 +88,60 @@ export default function ProfileModal({ user, onClose, onUpdate }: ProfileModalPr
         setSuccess('');
 
         try {
-            const res = await fetch(`${API_URL}/users/${user.user_id}`, {
-                method: 'PATCH',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ first_name: firstName, last_name: lastName, email }),
-            });
+            const emailChanged = !isStaffAccount && email.trim().toLowerCase() !== (fullUser.email || '').toLowerCase();
+            if (firstName !== fullUser.first_name || lastName !== fullUser.last_name) {
+                const res = await fetch(`${API_URL}/users/${user.user_id}`, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ first_name: firstName, last_name: lastName }),
+                });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.detail || `Update failed (${res.status})`);
+                setFullUser(prev => ({ ...prev, ...data }));
+                onUpdate(data);
+            }
 
-            const data = await res.json();
-            
-            if (!res.ok) {
-                throw new Error(data.detail || `Update failed (${res.status})`);
+            if (emailChanged) {
+                const res = await fetch(`${API_URL}/me/email/request`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email: email.trim() }),
+                });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.detail || `Update failed (${res.status})`);
+                setEmailCode('');
+                setEmailStep('code');
+                setSuccess(`We sent a 6-digit code to ${email.trim()}. Enter it below to confirm the new address.`);
+                return;
             }
 
             setSuccess('Profile updated successfully!');
-            setFullUser({...fullUser, ...data});
-            onUpdate(data);
-            
             setTimeout(() => setSuccess(''), 3000);
         } catch (err: any) {
             setError(err.message || 'Failed to update profile.');
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    const handleConfirmEmail = async () => {
+        setLoading(true);
+        setError('');
+        try {
+            const res = await fetch(`${API_URL}/me/email/confirm`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: email.trim(), otp: emailCode.trim() }),
+            });
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.detail || 'Invalid or expired code.');
+            setFullUser(prev => ({ ...prev, ...data }));
+            onUpdate(data);
+            setEmailStep('idle');
+            setSuccess('Email address updated.');
+            setTimeout(() => setSuccess(''), 3000);
+        } catch (err: any) {
+            setError(err.message || 'Failed to confirm the new address.');
         } finally {
             setLoading(false);
         }
@@ -170,6 +210,10 @@ export default function ProfileModal({ user, onClose, onUpdate }: ProfileModalPr
         }
     };
 
+    // Atperf staff use the tools through a tool account tied to their staff login:
+    // its address and password are those of the staff account.
+    const isStaffAccount = !!fullUser.staff_id;
+
     if (loadingData) {
         return (
             <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 px-4 backdrop-blur-sm">
@@ -226,9 +270,26 @@ export default function ProfileModal({ user, onClose, onUpdate }: ProfileModalPr
                             </div>
                             <div>
                                 <label className="block text-sm font-semibold text-slate-700 mb-1">Email</label>
-                                <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required
-                                    className="w-full border border-slate-200 rounded-xl px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#FF6B00]/40" />
+                                <input type="email" value={email} onChange={(e) => { setEmail(e.target.value); setEmailStep('idle'); }} required
+                                    readOnly={isStaffAccount}
+                                    className={`w-full border border-slate-200 rounded-xl px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#FF6B00]/40 ${isStaffAccount ? 'bg-slate-50 text-slate-500' : ''}`} />
+                                {isStaffAccount && (
+                                    <p className="text-xs text-slate-500 mt-1">Atperf staff account: the address is your staff email.</p>
+                                )}
                             </div>
+                            {emailStep === 'code' && (
+                                <div className="flex flex-col sm:flex-row gap-2 sm:items-end bg-[#FFF8F4] border border-orange-100 rounded-xl p-3">
+                                    <div className="flex-1">
+                                        <label className="block text-xs font-bold text-slate-700 mb-1">Code sent to {email.trim()}</label>
+                                        <input type="text" inputMode="numeric" value={emailCode} onChange={(e) => setEmailCode(e.target.value)}
+                                            className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm text-center tracking-widest font-mono focus:outline-none focus:border-[#FF6B00]" placeholder="123456" />
+                                    </div>
+                                    <button type="button" onClick={handleConfirmEmail} disabled={loading || emailCode.trim().length < 6}
+                                        className="bg-[#FF6B00] text-white px-4 py-2 rounded-lg text-sm font-bold hover:bg-[#E66000] disabled:opacity-50">
+                                        Confirm address
+                                    </button>
+                                </div>
+                            )}
                             
                             <div className="bg-slate-50 p-4 rounded-xl border border-slate-100 space-y-2 mt-4">
                                 <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wide mb-2">Account Metadata</h4>
@@ -252,10 +313,12 @@ export default function ProfileModal({ user, onClose, onUpdate }: ProfileModalPr
                             {success && <p className="text-sm text-emerald-600 font-medium bg-emerald-50 p-2 rounded-lg">{success}</p>}
 
                             <div className="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between">
-                                <button type="button" onClick={() => setShowDeleteConfirm(true)}
-                                    className="text-sm font-semibold text-red-600 hover:bg-red-50 px-3 py-2 rounded-lg transition-colors flex items-center gap-2">
-                                    <Trash2 size={16} /> Delete Account
-                                </button>
+                                {isStaffAccount ? <span /> : (
+                                    <button type="button" onClick={() => setShowDeleteConfirm(true)}
+                                        className="text-sm font-semibold text-red-600 hover:bg-red-50 px-3 py-2 rounded-lg transition-colors flex items-center gap-2">
+                                        <Trash2 size={16} /> Delete Account
+                                    </button>
+                                )}
                                 <button type="submit" disabled={loading || (firstName === fullUser.first_name && lastName === fullUser.last_name && email === fullUser.email)}
                                     className="bg-[#FF6B00] text-white px-5 py-2.5 rounded-xl text-sm font-bold hover:bg-[#E66000] transition-all shadow-sm disabled:opacity-50 flex items-center gap-2">
                                     {loading && <Loader2 size={16} className="animate-spin" />}
@@ -305,7 +368,13 @@ export default function ProfileModal({ user, onClose, onUpdate }: ProfileModalPr
                                 </div>
                                 
                                 <div className="p-4 bg-slate-50">
-                                    {pwdFlowState === 'idle' && (
+                                    {isStaffAccount && (
+                                        <p className="text-sm text-slate-600 text-center py-2">
+                                            This is your Atperf staff account. To change your password, use “Forgot password?” on the{' '}
+                                            <a href="/staff/login" className="font-semibold text-[#FF6B00] hover:underline">staff login page</a>.
+                                        </p>
+                                    )}
+                                    {!isStaffAccount && pwdFlowState === 'idle' && (
                                         <div className="text-center py-2">
                                             <p className="text-sm text-slate-600 mb-4">To change your password, we'll first send a One-Time Password (OTP) to your email <strong>{fullUser.email}</strong> to verify your identity.</p>
                                             <button onClick={handleSendOtp} disabled={loading}
@@ -316,7 +385,7 @@ export default function ProfileModal({ user, onClose, onUpdate }: ProfileModalPr
                                         </div>
                                     )}
 
-                                    {pwdFlowState === 'entering_otp' && (
+                                    {!isStaffAccount && pwdFlowState === 'entering_otp' && (
                                         <form onSubmit={handleResetPassword} className="space-y-4">
                                             <div>
                                                 <label className="block text-xs font-bold text-slate-700 mb-1">Enter OTP Code</label>
@@ -381,7 +450,7 @@ export default function ProfileModal({ user, onClose, onUpdate }: ProfileModalPr
                                 <div className="flex-1 flex gap-8">
                                     <div>
                                         <h4 className="text-sm font-bold text-slate-500 uppercase tracking-wider mb-1">Available Credits</h4>
-                                        <div className="text-3xl font-extrabold text-slate-800">{fullUser.credit_balance || 0}</div>
+                                        <div className="text-3xl font-extrabold text-slate-800">{fullUser.staff_id ? '∞' : (fullUser.credit_balance || 0)}</div>
                                     </div>
                                     <div>
                                         <h4 className="text-sm font-bold text-slate-500 uppercase tracking-wider mb-1">Total Reports Generated</h4>

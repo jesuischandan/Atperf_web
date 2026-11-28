@@ -3,7 +3,7 @@ import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { ChevronsLeft, ChevronsRight, LogOut, Menu, UserRound, X } from 'lucide-react';
 import ProfileModal from '../ProfileModal';
 import { ADMIN_NAV, TOOLS_NAV, isActive, type NavContext, type NavItem } from './toolsNav';
-import { STAFF_KEY, USER_KEY, logout } from '../../utils/apiClient';
+import { STAFF_KEY, USER_KEY, loadStaffToolAccount, logout } from '../../utils/apiClient';
 import { useLang } from '../../utils/useLang';
 import API_URL from '../../utils/apiUrl';
 
@@ -28,7 +28,7 @@ function readJson<T>(key: string): T | null {
     }
 }
 
-type StoredUser = { user_id?: string; first_name?: string; last_name?: string; email?: string; role?: string; maintenance_pilot?: number };
+type StoredUser = { staff_id?: string | null; user_id?: string; first_name?: string; last_name?: string; email?: string; role?: string; maintenance_pilot?: number };
 type StoredStaff = { staff_id?: string; first_name?: string; internal_role?: string };
 
 export default function ToolsLayout() {
@@ -43,6 +43,17 @@ export default function ToolsLayout() {
         try { return localStorage.getItem(COLLAPSE_KEY) === '1'; } catch { return false; }
     });
     const [drawerOpen, setDrawerOpen] = useState(false);
+    // Tool pages read the cached profile when they open, so a staff member's tool
+    // account must be cached before they render.
+    const [ready, setReady] = useState(() => !(staff && !user));
+
+    useEffect(() => {
+        if (ready) return;
+        loadStaffToolAccount().then(() => {
+            setUser(readJson<StoredUser>(USER_KEY));
+            setReady(true);
+        });
+    }, [ready]);
     const [profileOpen, setProfileOpen] = useState(false);
 
     // Close the mobile drawer whenever the route changes.
@@ -208,7 +219,7 @@ export default function ToolsLayout() {
 
             {/* Page */}
             <div className={`transition-[padding] duration-200 ${collapsed ? 'lg:pl-[76px]' : 'lg:pl-64'}`}>
-                <Outlet />
+                {ready ? <Outlet /> : <div className="min-h-screen" aria-busy="true" />}
             </div>
 
             {profileOpen && user?.user_id && (

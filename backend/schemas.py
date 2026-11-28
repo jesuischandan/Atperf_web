@@ -73,6 +73,7 @@ class UserResponse(UserBase):
     created_at: datetime
     company_name: Optional[str] = None
     maintenance_pilot: Optional[int] = 0
+    staff_id: Optional[str] = None  # set on an Atperf staff member's tool account
 
     model_config = ConfigDict(from_attributes=True)
 

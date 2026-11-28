@@ -108,14 +108,24 @@ def test_strap_diagnostic_rejects_spoofed_user_id(client, make_user):
 
 
 # ── Staff & admin rules ───────────────────────────────────────────────────────
-def test_staff_member_can_view_but_not_manage(client, make_user, make_staff):
+def test_staff_member_is_content_only(client, make_user, make_staff):
     make_user()
     make_staff(role="member")
+    login_staff(client)
+    for path in ("/users", "/users/user@client.com", "/staff", "/companies"):
+        assert client.get(path).status_code == 403, path
+    assert client.get("/use-cases", params={"status": "draft"}).status_code == 200
+    assert client.patch("/users/user@client.com", json={"status": "suspended"}).status_code == 403
+    assert client.post("/companies", json={"company_name": "New"}).status_code == 403
+
+
+def test_collaborator_can_view_but_not_manage(client, make_user, make_staff):
+    make_user()
+    make_staff(role="collaborator")
     login_staff(client)
     assert client.get("/users").status_code == 200
     assert client.get("/staff").status_code == 200
     assert client.patch("/users/user@client.com", json={"status": "suspended"}).status_code == 403
-    assert client.post("/companies", json={"company_name": "New"}).status_code == 403
 
 
 def test_admin_manages_users_but_cannot_grant_super_admin(client, make_user, make_staff):

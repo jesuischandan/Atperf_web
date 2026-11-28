@@ -83,6 +83,8 @@ class ExternalUser(GCPBase):
     total_reports_generated = Column(Integer, default=0)
     is_email_verified = Column(SmallInteger, default=0)
     last_login_ip     = Column(String(45),  nullable=True)
+    # Set when this account is an Atperf staff member's tool account (see security.staff_tool_account).
+    staff_id          = Column(String(36),  nullable=True, index=True)
     created_at        = Column(DateTime,    server_default=func.now())
     updated_at        = Column(DateTime,    server_default=func.now(), onupdate=func.now())
 
@@ -131,6 +133,17 @@ class EmailVerification(GCPBase):
     otp_hash = Column(String(255), nullable=False)
     expires_at = Column(DateTime, nullable=False)
     created_at = Column(DateTime, server_default=func.now())
+    # What the code may be used for (see security.issue_otp); older rows without one are refused.
+    purpose = Column(String(64), nullable=True)
+
+
+class RateLimit(GCPBase):
+    """Request counters per client and action, shared by every server process."""
+    __tablename__ = "rate_limits"
+
+    key = Column(String(64), primary_key=True)  # sha256 of "<scope>:<ip or email>"
+    window_start = Column(DateTime, nullable=False)
+    hits = Column(Integer, nullable=False, default=0)
 
 class DecisionRadarSubmission(GCPBase):
     __tablename__ = "decision_radar_submissions"
@@ -301,7 +314,7 @@ class MaintDecision(GCPBase):
     id             = Column(Integer,     primary_key=True, autoincrement=True)
     dataset_id     = Column(String(36),  ForeignKey("maint_datasets.id"), nullable=False, index=True)
     target_type    = Column(String(20),  nullable=False)                # notice / link / config
-    target         = Column(String(210), nullable=False)                # notice code, "AV-1>OT-2", "config"
+    target         = Column(String(210), nullable=False)                # notice code, "DEMO-1>OT-2", "config"
     decision       = Column(String(20),  nullable=False)                # validated / rejected / corrected / updated
     comment        = Column(Text,        nullable=True)
     changes        = Column(PortableJSON, nullable=True)

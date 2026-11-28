@@ -5,7 +5,7 @@ from sqlalchemy.orm import Session
 import models
 import schemas
 from database import get_gcp_db
-from security import Principal, get_principal, rate_limit, require_user
+from security import Principal, get_principal, has_credit, rate_limit, require_user, spend_credit
 from dependencies import openai_client, logger
 from prompts.StrapDiagnostic import STRAP_SYSTEM_PROMPT, StrapAIResponse, build_strap_prompt
 
@@ -48,7 +48,7 @@ async def analyze_strap(payload: schemas.StrapDiagnosticCreate, gcp_db: Session 
         payload.company_id = principal.user.company_id
     if payload.user_id:
         user = gcp_db.query(models.ExternalUser).filter(models.ExternalUser.user_id == payload.user_id).first()
-        if user and user.credit_balance < 1:
+        if user and not has_credit(user, gcp_db):
             raise HTTPException(status_code=403, detail="Insufficient credits to generate a report.")
 
     val_p = calc_value(payload.q_pilotage)
@@ -138,9 +138,9 @@ async def analyze_strap(payload: schemas.StrapDiagnosticCreate, gcp_db: Session 
     
     if payload.user_id:
         user = gcp_db.query(models.ExternalUser).filter(models.ExternalUser.user_id == payload.user_id).first()
-        if user and user.credit_balance > 0:
-            user.credit_balance -= 1
-            user.total_reports_generated += 1
+        if user and has_credit(user, gcp_db):
+            spend_credit(user, gcp_db)
+            user.total_reports_generated = (user.total_reports_generated or 0) + 1
             
     gcp_db.commit()
     gcp_db.refresh(db_strap)

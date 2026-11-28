@@ -272,7 +272,7 @@ const Strapilot = () => {
             setStrapPayload(data);
 
             try {
-                if (user) {
+                if (user && !(user as any).staff_id) { // staff tool accounts spend no credits
                     const u = { ...user, credit_balance: (user as any).credit_balance - 1 };
                     setUser(u);
                     localStorage.setItem('proextract_user', JSON.stringify(u));

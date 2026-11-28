@@ -2,8 +2,6 @@ from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
 from typing import List, Optional
 from sqlalchemy.orm import Session
 from datetime import datetime, timedelta
-import random
-import string
 from pydantic import BaseModel
 
 import models
@@ -12,8 +10,9 @@ from database import get_gcp_db
 from email_utils import send_otp_email
 from dependencies import hash_password, verify_password, generate_staff_id
 from security import (
-    Principal, check_rate, clear_session_cookie, client_ip, rate_limit,
-    require_admin, require_admin_panel, require_super_admin, set_session_cookie,
+    Principal, check_rate, clear_session_cookie, client_ip, consume_otp, issue_otp, rate_limit,
+    require_admin, require_admin_panel, require_client_data, require_super_admin, session_subject,
+    set_session_cookie,
 )
 
 router = APIRouter(tags=["Staff"])
@@ -26,6 +25,17 @@ def register_staff(staff_in: schemas.StaffCreate, gcp_db: Session = Depends(get_
 
     existing = gcp_db.query(models.InternalUser).filter(models.InternalUser.email == staff_in.email).first()
     if existing:
+        # A pending sign-up whose address was never verified proves nothing: replace it,
+        # so nobody can block a colleague's address by registering it first.
+        if existing.status == "pending" and not existing.is_email_verified and existing.deleted_at is None:
+            existing.first_name = staff_in.first_name
+            existing.last_name = staff_in.last_name
+            existing.password_hash = hash_password(staff_in.password)
+            otp_code = issue_otp(gcp_db, staff_in.email, "signup")
+            gcp_db.commit()
+            gcp_db.refresh(existing)
+            send_otp_email(staff_in.email, otp_code)
+            return existing
         raise HTTPException(status_code=400, detail="Email already registered as staff.")
 
     # Generate staff_id — count existing entries with same name prefix
@@ -48,15 +58,7 @@ def register_staff(staff_in: schemas.StaffCreate, gcp_db: Session = Depends(get_
     )
     gcp_db.add(staff)
 
-    # Generate OTP (stored in GCP DB)
-    otp_code = "".join(random.choices(string.digits, k=6))
-    gcp_db.query(models.EmailVerification).filter(models.EmailVerification.email == staff_in.email).delete()
-    gcp_db.add(models.EmailVerification(
-        email=staff_in.email,
-        otp_hash=hash_password(otp_code),
-        expires_at=datetime.utcnow() + timedelta(minutes=15)
-    ))
-
+    otp_code = issue_otp(gcp_db, staff_in.email, "signup")
     gcp_db.commit()
     gcp_db.refresh(staff)
     send_otp_email(staff_in.email, otp_code)
@@ -74,42 +76,28 @@ def staff_forgot_password(req: schemas.ForgotPasswordRequest, gcp_db: Session = 
         # Don't let suspended or pending accounts do this
         return {"message": "If the email is registered, an OTP has been sent."}
 
-    otp_code = "".join(random.choices(string.digits, k=6))
-    gcp_db.query(models.EmailVerification).filter(models.EmailVerification.email == req.email).delete()
-    gcp_db.add(models.EmailVerification(
-        email=req.email,
-        otp_hash=hash_password(otp_code),
-        expires_at=datetime.utcnow() + timedelta(minutes=15)
-    ))
+    otp_code = issue_otp(gcp_db, req.email, "staff-reset")
     gcp_db.commit()
 
     send_otp_email(req.email, otp_code)
     return {"message": "If the email is registered, an OTP has been sent."}
 
 @router.post("/staff/reset-password", status_code=200)
-def staff_reset_password(req: schemas.PasswordResetRequest, request: Request, gcp_db: Session = Depends(get_gcp_db)):
+def staff_reset_password(req: schemas.PasswordResetRequest, request: Request, response: Response,
+                         gcp_db: Session = Depends(get_gcp_db)):
     check_rate(f"otp-ip:{client_ip(request)}", 10, 900)
     check_rate(f"otp-email:{req.email.lower()}", 5, 900)
+    consume_otp(gcp_db, req.email, "staff-reset", req.otp)
     staff = gcp_db.query(models.InternalUser).filter(models.InternalUser.email == req.email).first()
-    if not staff or staff.status != "active":
-        raise HTTPException(status_code=400, detail="Invalid request.")
-
-    verification = gcp_db.query(models.EmailVerification).filter(models.EmailVerification.email == req.email).first()
-    if not verification:
-        raise HTTPException(status_code=400, detail="No pending password reset request.")
-
-    if datetime.utcnow() > verification.expires_at:
-        gcp_db.delete(verification)
-        gcp_db.commit()
-        raise HTTPException(status_code=400, detail="OTP has expired.")
-
-    if not verify_password(req.otp, verification.otp_hash):
-        raise HTTPException(status_code=400, detail="Invalid OTP.")
+    if not staff or staff.status != "active" or staff.deleted_at is not None:
+        raise HTTPException(status_code=400, detail="Invalid or expired code.")
 
     staff.password_hash = hash_password(req.new_password)
-    gcp_db.delete(verification)
     gcp_db.commit()
 
+    # The new password ends every other session; keep the one that made the change.
+    if session_subject(request, "staff") == staff.staff_id:
+        set_session_cookie(response, request, "staff", staff.staff_id, staff.password_hash)
     return {"message": "Password updated successfully."}
 
 
@@ -134,7 +122,7 @@ def login_staff(login_in: schemas.StaffLogin, request: Request, response: Respon
     staff.last_login = datetime.utcnow()
     gcp_db.commit()
     gcp_db.refresh(staff)
-    set_session_cookie(response, request, "staff", staff.staff_id)
+    set_session_cookie(response, request, "staff", staff.staff_id, staff.password_hash)
     return staff
 
 
@@ -151,7 +139,7 @@ def staff_me(principal: Principal = Depends(require_admin_panel)):
 
 
 @router.get("/staff", response_model=List[schemas.StaffResponse])
-def list_staff(gcp_db: Session = Depends(get_gcp_db), _: Principal = Depends(require_admin_panel)):
+def list_staff(gcp_db: Session = Depends(get_gcp_db), _: Principal = Depends(require_client_data)):
     """List all internal staff for administration."""
     return gcp_db.query(models.InternalUser).filter(
         models.InternalUser.deleted_at == None
@@ -178,6 +166,8 @@ def update_staff(staff_id: str, payload: StaffUpdatePayload, gcp_db: Session = D
     if payload.last_name is not None:
         staff.last_name = payload.last_name
     if payload.email is not None:
+        if not payload.email.strip().lower().endswith("@atperf.com"):
+            raise HTTPException(status_code=400, detail="Only @atperf.com emails are allowed for internal staff.")
         existing = gcp_db.query(models.InternalUser).filter(
             models.InternalUser.email == payload.email,
             models.InternalUser.staff_id != staff_id

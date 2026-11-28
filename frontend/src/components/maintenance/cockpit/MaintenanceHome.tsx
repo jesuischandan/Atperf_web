@@ -5,7 +5,7 @@ import { api, type Dataset } from './api';
 import ImportWizard from './ImportWizard';
 import { fmtDateTime } from './texts';
 import { useLang } from '../../../utils/useLang';
-import { STAFF_KEY } from '../../../utils/apiClient';
+import { staffCanSeeClientData } from '../../../utils/roles';
 
 /* ─────────────────────────────────────────────────────────────
    STRAP Maintenance — datasets list (entry point of the cockpit)
@@ -36,7 +36,8 @@ export default function MaintenanceHome() {
     const navigate = useNavigate();
     const [lang] = useLang();
     const t = T[lang];
-    const isStaff = !!localStorage.getItem(STAFF_KEY);
+    // Staff who may see client data pick any pilot company; members work on internal data like a client.
+    const isStaff = staffCanSeeClientData();
 
     const [datasets, setDatasets] = useState<Dataset[] | null>(null);
     const [companies, setCompanies] = useState<{ company_id: string; company_name: string }[]>([]);

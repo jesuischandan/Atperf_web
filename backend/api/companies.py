@@ -6,12 +6,12 @@ import uuid
 import models
 import schemas
 from database import get_gcp_db
-from security import Principal, require_admin_panel, require_company_editor
+from security import Principal, require_client_data, require_company_editor
 
 router = APIRouter(tags=["Companies"])
 
 @router.get("/companies", response_model=List[schemas.CompanyResponse])
-def list_companies(gcp_db: Session = Depends(get_gcp_db), _: Principal = Depends(require_admin_panel)):
+def list_companies(gcp_db: Session = Depends(get_gcp_db), _: Principal = Depends(require_client_data)):
     """List all companies."""
     return gcp_db.query(models.GCPCompany).order_by(models.GCPCompany.created_at.desc()).all()
 

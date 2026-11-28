@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Zap, Loader2, X, Users, Shield, Trash2, FileText } from 'lucide-react';
 
 import API_URL from '../utils/apiUrl';
+import { staffCanSeeClientData } from '../utils/roles';
 import AdminUseCases from './AdminUseCases';
 import AdminGallery from './AdminGallery';
 import { useLang } from '../utils/useLang';
@@ -157,9 +158,20 @@ interface Company {
 type Tab = 'external' | 'internal' | 'company';
 type PrimaryTab = 'database' | 'use_cases' | 'blogs' | 'gallery';
 
+/** Client accounts, companies and the staff list: external admins and staff above "member". */
+function canSeeClientData(): boolean {
+    try {
+        const u = JSON.parse(localStorage.getItem('proextract_user') || 'null');
+        const externalAdmin = !!u && !u.staff_id && (u.role === 'admin' || u.role === 'super_admin');
+        return externalAdmin || staffCanSeeClientData();
+    } catch {
+        return staffCanSeeClientData();
+    }
+}
+
 export default function AdminPanel() {
     const navigate = useNavigate();
-    const [primaryTab, setPrimaryTab] = useState<PrimaryTab>('database');
+    const [primaryTab, setPrimaryTab] = useState<PrimaryTab>(() => (canSeeClientData() ? 'database' : 'use_cases'));
     const [tab, setTab] = useState<Tab>('external');
 
     // External users state
@@ -196,11 +208,13 @@ export default function AdminPanel() {
     const t = translations[lang];
 
     // Access Control Logic
-    const isExternalAdmin = currentUser?.role === 'admin' || currentUser?.role === 'super_admin';
+    // A staff member's tool account never carries admin rights (the server ignores them too).
+    const isExternalAdmin = !currentUser?.staff_id && (currentUser?.role === 'admin' || currentUser?.role === 'super_admin');
+    const showDatabase = canSeeClientData();
     const hasAccess = isExternalAdmin || !!currentStaff; // any verified staff or external admin
 
     const canManageUsersAndStaff = isExternalAdmin || currentStaff?.internal_role === 'admin' || currentStaff?.internal_role === 'super_admin';
-    const isSuperAdmin = currentUser?.role === 'super_admin' || currentStaff?.internal_role === 'super_admin';
+    const isSuperAdmin = (isExternalAdmin && currentUser?.role === 'super_admin') || currentStaff?.internal_role === 'super_admin';
 
     const validCompanyEditors = ['collaborator', 'developer', 'admin', 'super_admin'];
     const canEditCompanies = isExternalAdmin || validCompanyEditors.includes(currentStaff?.internal_role);
@@ -265,6 +279,7 @@ export default function AdminPanel() {
 
     useEffect(() => {
         if (!hasAccess) { navigate('/'); return; }
+        if (!showDatabase) return; // members: content only
         fetchUsers();
         fetchStaff();
         fetchCompanies();
@@ -440,7 +455,9 @@ export default function AdminPanel() {
             <main className="flex-1 max-w-6xl w-full mx-auto px-6 py-10">
                 {/* Primary Nav */}
                 <div className="flex items-center gap-8 border-b border-slate-200 mb-8 w-full">
-                    <button onClick={() => setPrimaryTab('database')} className={`text-base font-bold pb-3 border-b-2 transition-colors ${primaryTab === 'database' ? 'text-indigo-600 border-indigo-600' : 'text-slate-500 border-transparent hover:text-slate-800'}`}>Database</button>
+                    {showDatabase && (
+                        <button onClick={() => setPrimaryTab('database')} className={`text-base font-bold pb-3 border-b-2 transition-colors ${primaryTab === 'database' ? 'text-indigo-600 border-indigo-600' : 'text-slate-500 border-transparent hover:text-slate-800'}`}>Database</button>
+                    )}
                     {(isExternalAdmin || currentStaff) && (
                         <button onClick={() => setPrimaryTab('use_cases')} className={`text-base font-bold pb-3 border-b-2 transition-colors ${primaryTab === 'use_cases' ? 'text-indigo-600 border-indigo-600' : 'text-slate-500 border-transparent hover:text-slate-800'}`}>Use Cases</button>
                     )}

@@ -18,6 +18,30 @@ export const STAFF_KEY = 'proextract_staff';
 const AUTH_PATHS = ['/login', '/register', '/verify-otp', '/staff/login', '/staff/register',
     '/staff/forgot-password', '/staff/reset-password', '/api/auth/', '/logout', '/me'];
 
+/** True when the cached profile is an Atperf staff member's tool account. */
+function cachedUserIsStaffAccount(): boolean {
+    try {
+        return !!JSON.parse(localStorage.getItem(USER_KEY) || 'null')?.staff_id;
+    } catch {
+        return false;
+    }
+}
+
+/**
+ * Staff use the StrAP tools through their own tool account: the server answers
+ * /me for it as soon as a staff session exists. Caches it like a client login.
+ */
+export async function loadStaffToolAccount(): Promise<boolean> {
+    try {
+        const res = await fetch(`${API_URL}/me`);
+        if (!res.ok) return false;
+        localStorage.setItem(USER_KEY, JSON.stringify(await res.json()));
+        return true;
+    } catch {
+        return false;
+    }
+}
+
 const urlOf = (input: RequestInfo | URL) =>
     typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
 
@@ -34,11 +58,12 @@ export function installApiClient() {
         if (res.status === 401 && !AUTH_PATHS.some(p => path.startsWith(p))) {
             const hadStaff = !!localStorage.getItem(STAFF_KEY);
             const hadUser = !!localStorage.getItem(USER_KEY);
+            const staffOnly = hadStaff && (!hadUser || cachedUserIsStaffAccount());
             if (hadStaff || hadUser) {
                 localStorage.removeItem(USER_KEY);
                 localStorage.removeItem(STAFF_KEY);
                 const back = encodeURIComponent(window.location.pathname + window.location.search);
-                window.location.assign(hadStaff && !hadUser ? '/staff/login' : `/login?redirect=${back}`);
+                window.location.assign(staffOnly ? '/staff/login' : `/login?redirect=${back}`);
             }
         }
         return res;
@@ -47,6 +72,8 @@ export function installApiClient() {
 
 /** End the server session(s) and clear the cached profile. */
 export async function logout(kind: 'user' | 'staff' | 'all' = 'user') {
+    // A staff member's tool account only exists through the staff session: end both together.
+    if (cachedUserIsStaffAccount()) kind = 'all';
     const calls: Promise<unknown>[] = [];
     if (kind !== 'staff') {
         localStorage.removeItem(USER_KEY);

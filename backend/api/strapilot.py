@@ -15,7 +15,7 @@ from sqlalchemy import desc
 from openai import OpenAI
 
 from database import get_gcp_db
-from security import rate_limit, require_user
+from security import has_credit, rate_limit, require_user, spend_credit
 import models
 import schemas
 from prompts.StrAPilot import build_columns_prompt, build_kpi_prompt
@@ -166,7 +166,7 @@ async def generate_dashboard(
         raise HTTPException(status_code=404, detail="Session not found")
         
     # User credit check
-    if current_user.credit_balance < 1:
+    if not has_credit(current_user, db):
         raise HTTPException(status_code=402, detail="Insufficient credits")
         
     try:
@@ -268,7 +268,7 @@ The JSON must have the following keys:
         session.analysis_mode = "dashboard"
         
         # Deduct credit
-        current_user.credit_balance -= 1
+        spend_credit(current_user, db)
         
         db.commit()
         return dashboard_payload
@@ -298,7 +298,7 @@ async def generate_strap_analysis(
         raise HTTPException(status_code=404, detail="Session not found")
         
     # User credit check
-    if current_user.credit_balance < 1:
+    if not has_credit(current_user, db):
         raise HTTPException(status_code=402, detail="Insufficient credits")
         
     try:
@@ -372,7 +372,7 @@ async def generate_strap_analysis(
         session.status = "strap_ready"
         
         # Deduct credit
-        current_user.credit_balance -= 1
+        spend_credit(current_user, db)
         
         db.commit()
         return analysis_payload

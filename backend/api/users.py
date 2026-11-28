@@ -6,7 +6,7 @@ from pydantic import BaseModel
 import models
 import schemas
 from database import get_gcp_db
-from security import Principal, get_principal, require_admin_panel
+from security import Principal, get_principal, require_client_data
 
 
 def _require_self_or(principal: Principal, user_id: str, allowed: bool) -> None:
@@ -19,7 +19,7 @@ def _require_self_or(principal: Principal, user_id: str, allowed: bool) -> None:
 router = APIRouter(tags=["Users"])
 
 @router.get("/users", response_model=List[schemas.UserResponse])
-def list_users(gcp_db: Session = Depends(get_gcp_db), _: Principal = Depends(require_admin_panel)):
+def list_users(gcp_db: Session = Depends(get_gcp_db), _: Principal = Depends(require_client_data)):
     """List all external users."""
     users = gcp_db.query(models.ExternalUser).order_by(models.ExternalUser.created_at.desc()).all()
     # To keep list fast without N+1 queries ideally we'd join, but this is fine for now
@@ -34,7 +34,7 @@ def list_users(gcp_db: Session = Depends(get_gcp_db), _: Principal = Depends(req
 
 @router.get("/users/{user_id}", response_model=schemas.UserResponse)
 def get_user(user_id: str, gcp_db: Session = Depends(get_gcp_db), principal: Principal = Depends(get_principal)):
-    _require_self_or(principal, user_id, principal.can_open_admin_panel)
+    _require_self_or(principal, user_id, principal.can_view_client_data)
     user = gcp_db.query(models.ExternalUser).filter(models.ExternalUser.user_id == user_id).first()
     if not user:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="User not found.")
@@ -70,7 +70,12 @@ def update_user(user_id: str, payload: UserUpdatePayload, gcp_db: Session = Depe
         user.first_name = payload.first_name
     if payload.last_name is not None:
         user.last_name = payload.last_name
-    if payload.email is not None:
+    if payload.email is not None and payload.email.strip().lower() != (user.email or "").lower():
+        # Owners change their address through /me/email/request + /me/email/confirm,
+        # which proves they own the new one. Admins may still change it directly.
+        if not principal.is_admin:
+            raise HTTPException(status_code=status.HTTP_403_FORBIDDEN,
+                                detail="Confirm the new address with the code sent to it.")
         existing = gcp_db.query(models.ExternalUser).filter(
             models.ExternalUser.email == payload.email,
             models.ExternalUser.user_id != user_id

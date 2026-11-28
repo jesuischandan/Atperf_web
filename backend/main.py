@@ -25,7 +25,11 @@ models.GCPBase.metadata.create_all(bind=gcp_engine)
 
 def ensure_columns():
     """create_all() never alters existing tables: add columns introduced after a table was created."""
-    added = {"companies": {"maintenance_pilot": "SMALLINT DEFAULT 0"}}
+    added = {
+        "companies": {"maintenance_pilot": "SMALLINT DEFAULT 0"},
+        "external_users": {"staff_id": "VARCHAR(36) NULL"},
+        "email_verifications": {"purpose": "VARCHAR(64) NULL"},
+    }
     inspector = inspect(gcp_engine)
     with gcp_engine.begin() as conn:
         for table, columns in added.items():

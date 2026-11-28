@@ -139,7 +139,7 @@ def test_pilot_flag_is_staff_only_and_returned_at_login(client, db, make_user, m
 def test_T01_yellow_before_red_same_asset_is_a_candidate(sample_engine):
     eng, _ = sample_engine
     cands = eng.candidate_links(eng.wo_by_code["OT-5001"])
-    hit = next(c for c in cands if c["notice"] == "AV-1001")
+    hit = next(c for c in cands if c["notice"] == "DEMO-1001")
     assert hit["lead_days"] == 8 and hit["same_equipment"] and hit["confidence"] == "strong"
 
 
@@ -160,19 +160,19 @@ def test_T03_breakdowns_without_precursor_are_counted(sample_engine):
 def test_T04_preventive_notices_are_never_scored(sample_engine):
     eng, _ = sample_engine
     scored = {s.notice.code for s in eng.score_all(eng.study_date())}
-    assert not any(f"AV-{i}" in scored for i in range(1085, 1103))
+    assert not any(f"DEMO-{i}" in scored for i in range(1085, 1103))
     assert len(scored) == 84
 
 
 def test_T05_wrong_match_can_be_rejected_by_expert(client, make_staff):
     ds = staff_with_sample(client, make_staff)
-    detail = client.get(f"{API}/datasets/{ds}/notices/AV-1025").json()
+    detail = client.get(f"{API}/datasets/{ds}/notices/DEMO-1025").json()
     imported = next(l for l in detail["links"] if l["work_order"] == "OT-5001")
     assert imported["imported_status"] == "Rejeté fictivement"
-    res = client.post(f"{API}/datasets/{ds}/decisions", json={"target_type": "link", "target": "AV-1025>OT-5001",
+    res = client.post(f"{API}/datasets/{ds}/decisions", json={"target_type": "link", "target": "DEMO-1025>OT-5001",
                                                              "decision": "rejected", "comment": "Coïncidence"})
     assert res.status_code == 201
-    detail = client.get(f"{API}/datasets/{ds}/notices/AV-1025").json()
+    detail = client.get(f"{API}/datasets/{ds}/notices/DEMO-1025").json()
     assert next(l for l in detail["links"] if l["work_order"] == "OT-5001")["decision"]["decision"] == "rejected"
 
 
@@ -211,21 +211,21 @@ def test_T08_no_future_data_leaks_into_a_past_score(sample_engine):
 
 def test_T09_expert_note_correction_rescores_and_is_bounded(client, make_staff):
     ds = staff_with_sample(client, make_staff)
-    base = client.get(f"{API}/datasets/{ds}/notices/AV-1002").json()
-    res = client.put(f"{API}/datasets/{ds}/notices/AV-1002/notes",
+    base = client.get(f"{API}/datasets/{ds}/notices/DEMO-1002").json()
+    res = client.put(f"{API}/datasets/{ds}/notices/DEMO-1002/notes",
                      json={"overrides": {"similarity": 5}, "context_note": 5, "comment": "Vu sur le terrain"})
     assert res.status_code == 200 and res.json()["score"] > base["score"]
-    detail = client.get(f"{API}/datasets/{ds}/notices/AV-1002").json()
+    detail = client.get(f"{API}/datasets/{ds}/notices/DEMO-1002").json()
     assert detail["evidence"]["similarity"]["overridden"] and detail["notes"]["context"] == 5
     assert detail["history"][0]["decision"] == "corrected"
-    assert client.put(f"{API}/datasets/{ds}/notices/AV-1002/notes", json={"overrides": {"age": 6}}).status_code == 400
-    assert client.put(f"{API}/datasets/{ds}/notices/AV-1002/notes", json={"context_note": 9}).status_code == 422
+    assert client.put(f"{API}/datasets/{ds}/notices/DEMO-1002/notes", json={"overrides": {"age": 6}}).status_code == 400
+    assert client.put(f"{API}/datasets/{ds}/notices/DEMO-1002/notes", json={"context_note": 9}).status_code == 422
 
 
 def test_T10_validation_never_creates_work_orders(client, make_staff, db):
     ds = staff_with_sample(client, make_staff)
     count = db.query(models.MaintWorkOrder).filter_by(dataset_id=ds).count()
-    res = client.post(f"{API}/datasets/{ds}/decisions", json={"target_type": "notice", "target": "AV-1002", "decision": "validated"})
+    res = client.post(f"{API}/datasets/{ds}/decisions", json={"target_type": "notice", "target": "DEMO-1002", "decision": "validated"})
     assert res.status_code == 201 and res.json()["score_snapshot"] is not None
     assert db.query(models.MaintWorkOrder).filter_by(dataset_id=ds).count() == count
 

@@ -62,7 +62,7 @@ def make_user(db):
 
 @pytest.fixture
 def make_staff(db):
-    def _make(email="staff@atperf.com", role="member", status="active"):
+    def _make(email="staff@atperf.com", role="collaborator", status="active"):
         staff = models.InternalUser(
             staff_id=email, first_name="Sam", last_name="Roy", email=email,
             password_hash=hash_password(PASSWORD), internal_role=role, status=status, is_email_verified=1,
